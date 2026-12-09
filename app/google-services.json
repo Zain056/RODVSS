@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "572124398286",
+    "project_id": "rodvss",
+    "storage_bucket": "rodvss.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:572124398286:android:e919ec274cd31e7b54869f",
+        "android_client_info": {
+          "package_name": "com.example.rodvss"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC6bT0BUCkMZPQsoEYuvVGwQnOhgSZax9A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

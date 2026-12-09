@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="espresso_bg">#140D09</color>
+    <color name="card_brown">#21160F</color>
+    <color name="field_brown">#2C1E15</color>
+    <color name="border_amber">#4E3520</color>
+    <color name="gold_primary">#D4AF37</color>
+    <color name="gold_dark">#A88620</color>
+    <color name="ivory_text">#FAF7F2</color>
+    <color name="sand_muted">#B5A493</color>
+    <color name="danger_red">#E5534B</color>
+</resources>
