@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "572124398286",
+    "project_id": "rodvss",
+    "storage_bucket": "rodvss.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:572124398286:android:e919ec274cd31e7b54869f",
+        "android_client_info": {
+          "package_name": "com.example.rodvss"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "572124398286-rif3uh4jr2es25r4q63vmlu8lkhe8oqm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.rodvss",
+            "certificate_hash": "bf1965afbd5f1dad53bf5fb87bb22472f831129b"
+          }
+        },
+        {
+          "client_id": "572124398286-68u3t8ubgbo9h2dsfmgde64aodshmpls.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC6bT0BUCkMZPQsoEYuvVGwQnOhgSZax9A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "572124398286-68u3t8ubgbo9h2dsfmgde64aodshmpls.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

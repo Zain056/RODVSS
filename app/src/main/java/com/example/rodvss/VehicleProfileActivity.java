@@ -1,0 +1,223 @@
+package com.example.rodvss;
+
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.AppCompatButton;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.SetOptions;
+
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+
+public class VehicleProfileActivity extends AppCompatActivity {
+
+    public static final String PREFS_NAME = "RODVSS_PREFS";
+    public static final String KEY_VEHICLE_NAME = "active_vehicle_name";
+    public static final String KEY_CLEARANCE_CM = "active_clearance_cm";
+
+    private TextView tvDriverWelcome, tvActiveVehicleSummary;
+    private EditText etVehicleName, etGroundClearance;
+    private ProgressBar progressBar;
+    private AppCompatButton btnSaveProfile, btnLogout, btnProceedDashboard;
+
+    private FirebaseAuth mAuth;
+    private FirebaseFirestore db;
+    private FirebaseUser currentUser;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_vehicle_profile);
+
+        mAuth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
+        currentUser = mAuth.getCurrentUser();
+
+        if (currentUser == null) {
+            navigateToAuth();
+            return;
+        }
+
+        // Bind Views
+        tvDriverWelcome = findViewById(R.id.tvDriverWelcome);
+        tvActiveVehicleSummary = findViewById(R.id.tvActiveVehicleSummary);
+        etVehicleName = findViewById(R.id.etVehicleName);
+        etGroundClearance = findViewById(R.id.etGroundClearance);
+        progressBar = findViewById(R.id.progressBar);
+        btnSaveProfile = findViewById(R.id.btnSaveProfile);
+        btnLogout = findViewById(R.id.btnLogout);
+        btnProceedDashboard = findViewById(R.id.btnProceedDashboard);
+
+        // Display Driver Info
+        String display = (!TextUtils.isEmpty(currentUser.getDisplayName()))
+                ? currentUser.getDisplayName()
+                : currentUser.getEmail();
+        tvDriverWelcome.setText("Active Driver: " + display);
+
+        // Preset Buttons (FR-03)
+        findViewById(R.id.btnPresetHatchback).setOnClickListener(v -> applyPreset("Hatchback", 14.0));
+        findViewById(R.id.btnPresetSedan).setOnClickListener(v -> applyPreset("Sedan", 16.0));
+        findViewById(R.id.btnPresetCrossover).setOnClickListener(v -> applyPreset("Crossover", 18.0));
+        findViewById(R.id.btnPresetSuv).setOnClickListener(v -> applyPreset("SUV", 21.0));
+
+        // Save Profile to Firestore (FR-02)
+        btnSaveProfile.setOnClickListener(v -> saveVehicleProfile());
+
+        // Logout
+        btnLogout.setOnClickListener(v -> {
+            mAuth.signOut();
+            navigateToAuth();
+        });
+
+        // Proceed to Telemetry Dashboard (Next Feature)
+        btnProceedDashboard.setOnClickListener(v -> {
+            SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+            float savedClearance = prefs.getFloat(KEY_CLEARANCE_CM, -1f);
+            if (savedClearance <= 0) {
+                Toast.makeText(this, "Please save a vehicle clearance profile first.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            Toast.makeText(this, "Ready for Telemetry Dashboard (" + savedClearance + " cm active)", Toast.LENGTH_SHORT).show();
+            // TODO: Start TelemetryDashboardActivity once built
+        });
+
+        // Load locally cached profile immediately, then sync latest from Firestore
+        loadCachedProfile();
+        fetchProfileFromFirestore();
+    }
+
+    private void applyPreset(String vehicleType, double clearanceCm) {
+        etVehicleName.setText(vehicleType);
+        etGroundClearance.setText(String.format(Locale.US, "%.1f", clearanceCm));
+        etGroundClearance.setError(null);
+    }
+
+    private void loadCachedProfile() {
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        String cachedName = prefs.getString(KEY_VEHICLE_NAME, null);
+        float cachedClearance = prefs.getFloat(KEY_CLEARANCE_CM, -1f);
+
+        if (cachedName != null && cachedClearance > 0) {
+            etVehicleName.setText(cachedName);
+            etGroundClearance.setText(String.format(Locale.US, "%.1f", cachedClearance));
+            tvActiveVehicleSummary.setText(String.format(Locale.US, "%s — %.1f cm Clearance", cachedName, cachedClearance));
+        }
+    }
+
+    private void fetchProfileFromFirestore() {
+        setLoading(true);
+        db.collection("users")
+                .document(currentUser.getUid())
+                .get()
+                .addOnSuccessListener(documentSnapshot -> {
+                    setLoading(false);
+                    if (documentSnapshot.exists() && documentSnapshot.contains("groundClearanceCm")) {
+                        String vehicleName = documentSnapshot.getString("vehicleName");
+                        Double clearance = documentSnapshot.getDouble("groundClearanceCm");
+
+                        if (vehicleName != null && clearance != null) {
+                            etVehicleName.setText(vehicleName);
+                            etGroundClearance.setText(String.format(Locale.US, "%.1f", clearance));
+                            tvActiveVehicleSummary.setText(
+                                    String.format(Locale.US, "%s — %.1f cm Clearance", vehicleName, clearance)
+                            );
+                            cacheLocally(vehicleName, clearance.floatValue());
+                        }
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    setLoading(false);
+                    Toast.makeText(this, "Offline mode: using local profile cache.", Toast.LENGTH_SHORT).show();
+                });
+    }
+
+    private void saveVehicleProfile() {
+        String vehicleName = etVehicleName.getText().toString().trim();
+        String clearanceStr = etGroundClearance.getText().toString().trim();
+
+        if (TextUtils.isEmpty(vehicleName)) {
+            etVehicleName.setError("Enter a vehicle name or select a preset");
+            etVehicleName.requestFocus();
+            return;
+        }
+
+        if (TextUtils.isEmpty(clearanceStr)) {
+            etGroundClearance.setError("Enter ground clearance in cm");
+            etGroundClearance.requestFocus();
+            return;
+        }
+
+        double clearanceCm;
+        try {
+            clearanceCm = Double.parseDouble(clearanceStr);
+        } catch (NumberFormatException e) {
+            etGroundClearance.setError("Invalid number");
+            etGroundClearance.requestFocus();
+            return;
+        }
+
+        if (clearanceCm < 5.0 || clearanceCm > 50.0) {
+            etGroundClearance.setError("Enter a realistic clearance between 5 and 50 cm");
+            etGroundClearance.requestFocus();
+            return;
+        }
+
+        setLoading(true);
+
+        Map<String, Object> profileData = new HashMap<>();
+        profileData.put("email", currentUser.getEmail());
+        profileData.put("vehicleName", vehicleName);
+        profileData.put("groundClearanceCm", clearanceCm);
+        profileData.put("updatedAt", FieldValue.serverTimestamp());
+
+        db.collection("users")
+                .document(currentUser.getUid())
+                .set(profileData, SetOptions.merge())
+                .addOnSuccessListener(unused -> {
+                    setLoading(false);
+                    cacheLocally(vehicleName, (float) clearanceCm);
+                    tvActiveVehicleSummary.setText(
+                            String.format(Locale.US, "%s — %.1f cm Clearance", vehicleName, clearanceCm)
+                    );
+                    Toast.makeText(this, "Vehicle profile saved to database!", Toast.LENGTH_SHORT).show();
+                })
+                .addOnFailureListener(e -> {
+                    setLoading(false);
+                    Toast.makeText(this, "Failed to save: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                });
+    }
+
+    private void cacheLocally(String vehicleName, float clearanceCm) {
+        getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+                .edit()
+                .putString(KEY_VEHICLE_NAME, vehicleName)
+                .putFloat(KEY_CLEARANCE_CM, clearanceCm)
+                .apply();
+    }
+
+    private void setLoading(boolean isLoading) {
+        progressBar.setVisibility(isLoading ? View.VISIBLE : View.GONE);
+        btnSaveProfile.setEnabled(!isLoading);
+    }
+
+    private void navigateToAuth() {
+        Intent intent = new Intent(VehicleProfileActivity.this, AuthActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
+    }
+}
