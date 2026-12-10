@@ -12,6 +12,7 @@
           "package_name": "com.example.rodvss"
         }
       },
+<<<<<<< HEAD
       "oauth_client": [
         {
           "client_id": "572124398286-rif3uh4jr2es25r4q63vmlu8lkhe8oqm.apps.googleusercontent.com",
@@ -26,6 +27,9 @@
           "client_type": 3
         }
       ],
+=======
+      "oauth_client": [],
+>>>>>>> f2d96f9f34c1a984d506b14320f9fe512eb90797
       "api_key": [
         {
           "current_key": "AIzaSyC6bT0BUCkMZPQsoEYuvVGwQnOhgSZax9A"
@@ -33,12 +37,16 @@
       ],
       "services": {
         "appinvite_service": {
+<<<<<<< HEAD
           "other_platform_oauth_client": [
             {
               "client_id": "572124398286-68u3t8ubgbo9h2dsfmgde64aodshmpls.apps.googleusercontent.com",
               "client_type": 3
             }
           ]
+=======
+          "other_platform_oauth_client": []
+>>>>>>> f2d96f9f34c1a984d506b14320f9fe512eb90797
         }
       }
     }

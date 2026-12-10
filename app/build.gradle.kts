@@ -37,14 +37,20 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+<<<<<<< HEAD
     implementation("androidx.credentials:credentials:1.3.0")
     implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
+=======
+>>>>>>> f2d96f9f34c1a984d506b14320f9fe512eb90797
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
     implementation("com.google.firebase:firebase-auth")
+<<<<<<< HEAD
     implementation("com.google.firebase:firebase-firestore")
+=======
+>>>>>>> f2d96f9f34c1a984d506b14320f9fe512eb90797
 
 }
