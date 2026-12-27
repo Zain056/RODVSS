@@ -1,8 +1,21 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.Rodvss" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/gold_primary</item>
-        <item name="colorPrimaryVariant">@color/gold_dark</item>
-        <item name="colorOnPrimary">@color/espresso_bg</item>
-        <item name="android:statusBarColor">@color/espresso_bg</item>
+<resources>
+    <style name="Theme.Rodvss" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#B88314</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#F3EBD8</item>
+        <item name="colorOnSecondaryContainer">#B88314</item>
+        <item name="android:windowBackground">#F6F1E3</item>
+        <item name="android:statusBarColor">#FAF6EC</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <!-- Custom RODVSS Attributes -->
+        <item name="rodvssBackground">#F6F1E3</item>
+        <item name="rodvssSurface">#FFFFFF</item>
+        <item name="rodvssSurfaceElevated">#F8F3E6</item>
+        <item name="rodvssTextPrimary">#1E1914</item>
+        <item name="rodvssTextSecondary">#6E655B</item>
+        <item name="rodvssAccentGold">#B88314</item>
+        <item name="rodvssAccentGoldText">#FFFFFF</item>
+        <item name="rodvssBorder">#DFD4BE</item>
     </style>
 </resources>

@@ -1,10 +1,9 @@
-<<<<<<< HEAD
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/espresso_bg"
+    android:background="?attr/rodvssBackground"
     android:fillViewport="true">
 
     <LinearLayout
@@ -12,40 +11,107 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="20dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
 
+        <!-- Top Right Day / Night Theme Switch -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp">
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchThemeMode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:minHeight="48dp"
+                android:text="Day"
+                android:textColor="?attr/rodvssTextPrimary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+        <!-- App Logo -->
+        <ImageView
+            android:id="@+id/imgAuthLogo"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_marginBottom="10dp"
+            android:contentDescription="Logo"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_launcher_round" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="RODVSS"
-            android:textColor="@color/ivory_text"
+            android:textColor="?attr/rodvssTextPrimary"
             android:textSize="32sp"
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tvAuthSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:layout_marginBottom="28dp"
+            android:layout_marginBottom="16dp"
             android:text="Road Obstacle Detection &amp; Vehicle Safety"
-            android:textColor="@color/sand_muted"
+            android:textColor="?attr/rodvssTextSecondary"
             android:textSize="13sp" />
 
+        <!-- Role Selector Pill (Driver vs Admin Portal) -->
+        <LinearLayout
+            android:layout_width="240dp"
+            android:layout_height="40dp"
+            android:layout_marginBottom="18dp"
+            android:background="@drawable/bg_card_dark"
+            android:orientation="horizontal"
+            android:padding="3dp">
+
+            <TextView
+                android:id="@+id/roleDriverTab"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_gold"
+                android:gravity="center"
+                android:text="Driver"
+                android:textColor="?attr/rodvssAccentGoldText"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/roleAdminTab"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Admin Portal"
+                android:textColor="?attr/rodvssTextSecondary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Main Auth Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_hud_card"
+            android:background="@drawable/bg_card_dark"
+            android:elevation="2dp"
             android:orientation="vertical"
-            android:padding="22dp">
+            android:padding="20dp">
 
-            <!-- Mode Toggle Switch -->
+            <!-- Sign In / Create Account Tabs (Driver Mode Only) -->
             <LinearLayout
+                android:id="@+id/authModeTabsContainer"
                 android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginBottom="22dp"
-                android:background="@drawable/bg_tab_container"
+                android:layout_height="48dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/bg_input_field"
                 android:orientation="horizontal"
                 android:padding="4dp">
 
@@ -54,10 +120,10 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_gold_button"
+                    android:background="@drawable/bg_pill_gold"
                     android:gravity="center"
                     android:text="Sign In"
-                    android:textColor="@color/espresso_bg"
+                    android:textColor="?attr/rodvssAccentGoldText"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -68,10 +134,25 @@
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="Create Account"
-                    android:textColor="@color/sand_muted"
+                    android:textColor="?attr/rodvssTextSecondary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>
+
+            <!-- Admin Notice Banner (Admin Portal Mode Only) -->
+            <TextView
+                android:id="@+id/tvAdminNotice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_preset_chip"
+                android:gravity="center"
+                android:padding="10dp"
+                android:text="Authorized System Administrators Only"
+                android:textColor="?attr/rodvssAccentGold"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
 
             <!-- Full Name (Register Mode) -->
             <com.google.android.material.textfield.TextInputLayout
@@ -81,22 +162,22 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="14dp"
                 android:hint="Driver Full Name"
-                android:textColorHint="@color/sand_muted"
+                android:textColorHint="?attr/rodvssTextSecondary"
                 android:visibility="gone"
-                app:boxBackgroundColor="@color/field_brown"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="@color/gold_primary"
-                app:hintTextColor="@color/gold_primary">
+                app:boxBackgroundColor="?attr/rodvssSurfaceElevated"
+                app:boxCornerRadiusBottomEnd="14dp"
+                app:boxCornerRadiusBottomStart="14dp"
+                app:boxCornerRadiusTopEnd="14dp"
+                app:boxCornerRadiusTopStart="14dp"
+                app:boxStrokeColor="?attr/rodvssAccentGold"
+                app:hintTextColor="?attr/rodvssAccentGold">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etFullName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textPersonName"
-                    android:textColor="@color/ivory_text" />
+                    android:textColor="?attr/rodvssTextPrimary" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Email Input -->
@@ -107,21 +188,21 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="14dp"
                 android:hint="Driver Email"
-                android:textColorHint="@color/sand_muted"
-                app:boxBackgroundColor="@color/field_brown"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="@color/gold_primary"
-                app:hintTextColor="@color/gold_primary">
+                android:textColorHint="?attr/rodvssTextSecondary"
+                app:boxBackgroundColor="?attr/rodvssSurfaceElevated"
+                app:boxCornerRadiusBottomEnd="14dp"
+                app:boxCornerRadiusBottomStart="14dp"
+                app:boxCornerRadiusTopEnd="14dp"
+                app:boxCornerRadiusTopStart="14dp"
+                app:boxStrokeColor="?attr/rodvssAccentGold"
+                app:hintTextColor="?attr/rodvssAccentGold">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etEmail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textEmailAddress"
-                    android:textColor="@color/ivory_text" />
+                    android:textColor="?attr/rodvssTextPrimary" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Password Input -->
@@ -132,23 +213,23 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="14dp"
                 android:hint="Password (min 6 chars)"
-                android:textColorHint="@color/sand_muted"
-                app:boxBackgroundColor="@color/field_brown"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="@color/gold_primary"
+                android:textColorHint="?attr/rodvssTextSecondary"
+                app:boxBackgroundColor="?attr/rodvssSurfaceElevated"
+                app:boxCornerRadiusBottomEnd="14dp"
+                app:boxCornerRadiusBottomStart="14dp"
+                app:boxCornerRadiusTopEnd="14dp"
+                app:boxCornerRadiusTopStart="14dp"
+                app:boxStrokeColor="?attr/rodvssAccentGold"
                 app:endIconMode="password_toggle"
-                app:endIconTint="@color/gold_primary"
-                app:hintTextColor="@color/gold_primary">
+                app:endIconTint="?attr/rodvssAccentGold"
+                app:hintTextColor="?attr/rodvssAccentGold">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etPassword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textPassword"
-                    android:textColor="@color/ivory_text" />
+                    android:textColor="?attr/rodvssTextPrimary" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Confirm Password (Register Mode) -->
@@ -159,324 +240,36 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="14dp"
                 android:hint="Confirm Password"
-                android:textColorHint="@color/sand_muted"
+                android:textColorHint="?attr/rodvssTextSecondary"
                 android:visibility="gone"
-                app:boxBackgroundColor="@color/field_brown"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="@color/gold_primary"
+                app:boxBackgroundColor="?attr/rodvssSurfaceElevated"
+                app:boxCornerRadiusBottomEnd="14dp"
+                app:boxCornerRadiusBottomStart="14dp"
+                app:boxCornerRadiusTopEnd="14dp"
+                app:boxCornerRadiusTopStart="14dp"
+                app:boxStrokeColor="?attr/rodvssAccentGold"
                 app:endIconMode="password_toggle"
-                app:endIconTint="@color/gold_primary"
-                app:hintTextColor="@color/gold_primary">
+                app:endIconTint="?attr/rodvssAccentGold"
+                app:hintTextColor="?attr/rodvssAccentGold">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etConfirmPassword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textPassword"
-                    android:textColor="@color/ivory_text" />
+                    android:textColor="?attr/rodvssTextPrimary" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Session Persistence Checkbox -->
             <CheckBox
                 android:id="@+id/cbKeepSignedIn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="18dp"
-                android:buttonTint="@color/gold_primary"
-                android:checked="true"
-                android:text="Keep session active across visits"
-                android:textColor="@color/sand_muted"
-                android:textSize="13sp" />
-
-            <!-- Inline Error Feedback -->
-            <TextView
-                android:id="@+id/tvError"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:textColor="@color/danger_red"
-                android:textSize="13sp"
-                android:visibility="gone" />
-
-            <!-- Email/Password Submit Button -->
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnSubmit"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:background="@drawable/bg_gold_button"
-                android:text="ACCESS DASHBOARD"
-                android:textColor="@color/espresso_bg"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-
-            <!-- Divider -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
                 android:layout_marginBottom="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1"
-                    android:background="@color/border_amber" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="12dp"
-                    android:letterSpacing="0.1"
-                    android:text="OR"
-                    android:textColor="@color/sand_muted"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1"
-                    android:background="@color/border_amber" />
-            </LinearLayout>
-
-            <!-- Full-Width Continue with Google Button -->
-            <LinearLayout
-                android:id="@+id/btnGoogleSignIn"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:background="@drawable/bg_oauth_button"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:layout_marginEnd="10dp"
-                    android:contentDescription="Google"
-                    android:src="@drawable/ic_google" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Continue with Google"
-                    android:textColor="@color/ivory_text"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- Loading Indicator -->
-            <ProgressBar
-                android:id="@+id/progressBar"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_gravity="center"
-                android:layout_marginTop="14dp"
-                android:indeterminateTint="@color/gold_primary"
-                android:visibility="gone" />
-        </LinearLayout>
-
-    </LinearLayout>
-=======
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/espresso_bg"
-    android:fillViewport="true">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:padding="24dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:letterSpacing="0.18"
-            android:text="DRIVER TELEMETRY SYSTEM"
-            android:textColor="@color/gold_primary"
-            android:textSize="11sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="RODVSS"
-            android:textColor="@color/ivory_text"
-            android:textSize="32sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="28dp"
-            android:text="Road Obstacle Detection &amp; Vehicle Safety"
-            android:textColor="@color/sand_muted"
-            android:textSize="13sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_hud_card"
-            android:orientation="vertical"
-            android:padding="22dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginBottom="22dp"
-                android:background="@drawable/bg_tab_container"
-                android:orientation="horizontal"
-                android:padding="4dp">
-
-                <TextView
-                    android:id="@+id/tabLogin"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_gold_button"
-                    android:gravity="center"
-                    android:text="Sign In"
-                    android:textColor="@color/espresso_bg"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tabRegister"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:text="Create Account"
-                    android:textColor="@color/sand_muted"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilFullName"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                android:hint="Driver Full Name"
-                android:textColorHint="@color/sand_muted"
-                android:visibility="gone"
-                app:boxBackgroundColor="@color/field_brown"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="@color/gold_primary"
-                app:hintTextColor="@color/gold_primary">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etFullName"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textPersonName"
-                    android:textColor="@color/ivory_text" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilEmail"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                android:hint="Driver Email"
-                android:textColorHint="@color/sand_muted"
-                app:boxBackgroundColor="@color/field_brown"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="@color/gold_primary"
-                app:hintTextColor="@color/gold_primary">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etEmail"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textEmailAddress"
-                    android:textColor="@color/ivory_text" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilPassword"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                android:hint="Password (min 6 chars)"
-                android:textColorHint="@color/sand_muted"
-                app:boxBackgroundColor="@color/field_brown"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="@color/gold_primary"
-                app:endIconMode="password_toggle"
-                app:endIconTint="@color/gold_primary"
-                app:hintTextColor="@color/gold_primary">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etPassword"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textPassword"
-                    android:textColor="@color/ivory_text" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilConfirmPassword"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                android:hint="Confirm Password"
-                android:textColorHint="@color/sand_muted"
-                android:visibility="gone"
-                app:boxBackgroundColor="@color/field_brown"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxStrokeColor="@color/gold_primary"
-                app:endIconMode="password_toggle"
-                app:endIconTint="@color/gold_primary"
-                app:hintTextColor="@color/gold_primary">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etConfirmPassword"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textPassword"
-                    android:textColor="@color/ivory_text" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <CheckBox
-                android:id="@+id/cbKeepSignedIn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="18dp"
-                android:buttonTint="@color/gold_primary"
+                android:buttonTint="?attr/rodvssAccentGold"
                 android:checked="true"
+                android:minHeight="48dp"
                 android:text="Keep session active across visits"
-                android:textColor="@color/sand_muted"
+                android:textColor="?attr/rodvssTextSecondary"
                 android:textSize="13sp" />
 
             <TextView
@@ -484,19 +277,87 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:textColor="@color/danger_red"
+                android:textColor="#D9383A"
                 android:textSize="13sp"
                 android:visibility="gone" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnSubmit"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:background="@drawable/bg_gold_button"
-                android:text="ACCESS DASHBOARD"
-                android:textColor="@color/espresso_bg"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_pill_gold"
+                android:text="Access Dashboard"
+                android:textAllCaps="false"
+                android:textColor="?attr/rodvssAccentGoldText"
                 android:textSize="14sp"
                 android:textStyle="bold" />
+
+            <!-- Google OAuth Section (Hidden in Admin Mode) -->
+            <LinearLayout
+                android:id="@+id/googleAuthSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:layout_marginBottom="16dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1"
+                        android:background="?attr/rodvssBorder" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginEnd="12dp"
+                        android:letterSpacing="0.1"
+                        android:text="OR"
+                        android:textColor="?attr/rodvssTextSecondary"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1"
+                        android:background="?attr/rodvssBorder" />
+                </LinearLayout>
+
+                <!-- Full-Width Continue with Google Button -->
+                <LinearLayout
+                    android:id="@+id/btnGoogleSignIn"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_pill_outline"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="Google"
+                        android:src="@drawable/ic_google" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Continue with Google"
+                        android:textColor="?attr/rodvssTextPrimary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
 
             <ProgressBar
                 android:id="@+id/progressBar"
@@ -504,17 +365,9 @@
                 android:layout_height="32dp"
                 android:layout_gravity="center"
                 android:layout_marginTop="14dp"
-                android:indeterminateTint="@color/gold_primary"
+                android:indeterminateTint="?attr/rodvssAccentGold"
                 android:visibility="gone" />
         </LinearLayout>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Secured by Firebase Authentication"
-            android:textColor="@color/sand_muted"
-            android:textSize="12sp" />
     </LinearLayout>
->>>>>>> f2d96f9f34c1a984d506b14320f9fe512eb90797
 </ScrollView>

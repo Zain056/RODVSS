@@ -1,7 +1,21 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Rodvss" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+<resources>
+    <style name="Theme.Rodvss" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#D4AF37</item>
+        <item name="colorOnPrimary">#12100E</item>
+        <item name="colorSecondaryContainer">#2E2419</item>
+        <item name="colorOnSecondaryContainer">#D4AF37</item>
+        <item name="android:windowBackground">#12100E</item>
+        <item name="android:statusBarColor">#1A1511</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Custom RODVSS Attributes -->
+        <item name="rodvssBackground">#12100E</item>
+        <item name="rodvssSurface">#1E1813</item>
+        <item name="rodvssSurfaceElevated">#282019</item>
+        <item name="rodvssTextPrimary">#F5F0EB</item>
+        <item name="rodvssTextSecondary">#A89D91</item>
+        <item name="rodvssAccentGold">#D4AF37</item>
+        <item name="rodvssAccentGoldText">#12100E</item>
+        <item name="rodvssBorder">#3E3020</item>
     </style>
 </resources>

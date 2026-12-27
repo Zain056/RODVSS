@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="rodvssBackground" format="color" />
+    <attr name="rodvssSurface" format="color" />
+    <attr name="rodvssSurfaceElevated" format="color" />
+    <attr name="rodvssTextPrimary" format="color" />
+    <attr name="rodvssTextSecondary" format="color" />
+    <attr name="rodvssAccentGold" format="color" />
+    <attr name="rodvssAccentGoldText" format="color" />
+    <attr name="rodvssBorder" format="color" />
+</resources>

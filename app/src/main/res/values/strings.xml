@@ -1,3 +1,31 @@
 <resources>
     <string name="app_name">rodvss</string>
+    <string name="rodvss_title">RODVSS</string>
+    <string name="rodvss_subtitle">Road Obstacle Detection &amp; Vehicle Safety System</string>
+    <string name="theme_night">Night</string>
+    <string name="default_vehicle_badge">VEHICLE: SEDAN — 16.0 cm</string>
+    <string name="gps_simulated">GPS: SIMULATED</string>
+    <string name="section_dashcam_input">DASHCAM VIDEO INPUT</string>
+    <string name="video_card_title">VIDEO INPUT &amp; PLAYBACK</string>
+    <string name="video_card_subtitle">Load 1080p pre-recorded road clip (.mp4, .avi) or use phone camera</string>
+    <string name="btn_select_video">SELECT VIDEO FILE</string>
+    <string name="btn_use_camera">USE PHONE CAMERA</string>
+    <string name="video_placeholder_text">No Dashcam Clip Loaded\nTap \'Select Video File\' or \'Use Phone Camera\'</string>
+    <string name="default_file_metadata">Format: -- | Size: --</string>
+    <string name="status_awaiting_input">STATUS: AWAITING INPUT</string>
+    <string name="section_hazard_map">ROAD HAZARD MAP (INTEGRATION SPACE)</string>
+    <string name="map_card_title">INTERACTIVE HAZARD MAP</string>
+    <string name="map_card_subtitle">Proximity Alerts • Module Ready</string>
+    <string name="btn_expand_map">EXPAND MAP</string>
+    <string name="map_slot_placeholder">Map Tracking Slot Ready\n(Features 8 &amp; 9 Integration)</string>
+    <string name="section_vehicle_profile">VEHICLE CLEARANCE PROFILE</string>
+    <string name="default_saved_vehicle">Sedan — 16.0 cm Ground Clearance</string>
+    <string name="default_safety_buffer">Safety Margin Buffer: ±1.0 cm Active</string>
+    <string name="btn_edit">EDIT</string>
+    <string name="section_ai_telemetry">AI DETECTION &amp; TELEMETRY (FEATURES 4–7)</string>
+    <string name="ai_pipeline_title">AI PASSABILITY PIPELINE</string>
+    <string name="ai_pipeline_subtitle">Awaiting Video Playback • Ready for YOLO26 &amp; OpenCV Telemetry</string>
+    <string name="default_est_height">Est. Height: -- cm</string>
+    <string name="default_distance">Distance: -- m</string>
+    <string name="default_ai_status">Status: STANDBY</string>
 </resources>

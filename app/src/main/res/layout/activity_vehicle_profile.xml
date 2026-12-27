@@ -1,272 +1,397 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/espresso_bg"
-    android:fillViewport="true">
+    android:background="?attr/rodvssBackground">
 
     <LinearLayout
+        android:id="@+id/vehicleHeaderContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="?attr/rodvssSurfaceElevated"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingStart="18dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="14dp">
 
-        <!-- Top Bar: Driver Info & Logout -->
-        <LinearLayout
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingBottom="16dp">
+            android:layout_height="wrap_content">
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:layout_toStartOf="@id/headerActionsRow"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <TextView
+                <ImageView
+                    android:id="@+id/imgVehicleHeaderLogo"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="RODVSS Emblem"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_launcher_round" />
+
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="RODVSS VEHICLE SETUP"
-                    android:textColor="@color/gold_primary"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:letterSpacing="0.06"
+                        android:text="RODVSS VEHICLE SETUP"
+                        android:textColor="?attr/rodvssAccentGold"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvDriverWelcome"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Driver: Loading..."
+                        android:textColor="?attr/rodvssTextPrimary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/headerActionsRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switchThemeMode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:minHeight="48dp"
+                    android:text="Day"
+                    android:textColor="?attr/rodvssTextPrimary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tvDriverWelcome"
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnLogout"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Active Driver: Loading..."
-                    android:textColor="@color/ivory_text"
-                    android:textSize="16sp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_pill_outline"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="Logout"
+                    android:textAllCaps="false"
+                    android:textColor="#D9383A"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
+        </RelativeLayout>
+    </LinearLayout>
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnLogout"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:background="@drawable/bg_input_field"
-                android:paddingHorizontal="14dp"
-                android:text="Logout"
-                android:textAllCaps="false"
-                android:textColor="@color/danger_red"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+    <View
+        android:id="@+id/vehicleHeaderDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_below="@id/vehicleHeaderContainer"
+        android:background="?attr/rodvssBorder" />
 
-        <!-- Active Saved Profile Banner -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/vehicleHeaderDivider"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingStart="18dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="24dp">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="18dp"
-            android:background="@drawable/bg_card_dark"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:orientation="vertical">
 
+            <!-- Section Label -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="CURRENTLY ACTIVE CLEARANCE PROFILE"
-                android:textColor="@color/sand_muted"
-                android:textSize="11sp"
+                android:layout_marginBottom="10dp"
+                android:letterSpacing="0.06"
+                android:text="ACTIVE CLEARANCE PROFILE"
+                android:textColor="?attr/rodvssTextSecondary"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvActiveVehicleSummary"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="No vehicle saved yet — configure below"
-                android:textColor="@color/gold_primary"
-                android:textSize="17sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <!-- Main Configuration Card -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_card_dark"
-            android:orientation="vertical"
-            android:padding="20dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="1. Quick-Select Vehicle Preset"
-                android:textColor="@color/ivory_text"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:layout_marginBottom="12dp"
-                android:text="Tap a preset to auto-fill standard ground clearance"
-                android:textColor="@color/sand_muted"
-                android:textSize="12sp" />
-
-            <!-- Preset Row 1 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:orientation="horizontal">
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnPresetHatchback"
-                    android:layout_width="0dp"
-                    android:layout_height="46dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_preset_chip"
-                    android:text="Hatchback (14 cm)"
-                    android:textAllCaps="false"
-                    android:textColor="@color/ivory_text"
-                    android:textSize="12sp" />
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnPresetSedan"
-                    android:layout_width="0dp"
-                    android:layout_height="46dp"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_preset_chip"
-                    android:text="Sedan (16 cm)"
-                    android:textAllCaps="false"
-                    android:textColor="@color/ivory_text"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <!-- Preset Row 2 -->
+            <!-- Active Saved Profile Banner Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
-                android:orientation="horizontal">
+                android:background="@drawable/bg_card_dark"
+                android:elevation="2dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="18dp">
 
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnPresetCrossover"
-                    android:layout_width="0dp"
-                    android:layout_height="46dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_preset_chip"
-                    android:text="Crossover (18 cm)"
-                    android:textAllCaps="false"
-                    android:textColor="@color/ivory_text"
-                    android:textSize="12sp" />
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_marginEnd="12dp"
+                    android:contentDescription="Vehicle Icon"
+                    android:src="@android:drawable/ic_menu_directions"
+                    app:tint="?attr/rodvssAccentGold" />
 
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnPresetSuv"
+                <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="46dp"
-                    android:layout_marginStart="6dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_preset_chip"
-                    android:text="SUV (21 cm)"
-                    android:textAllCaps="false"
-                    android:textColor="@color/ivory_text"
-                    android:textSize="12sp" />
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Saved Vehicle Configuration"
+                        android:textColor="?attr/rodvssTextSecondary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvActiveVehicleSummary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="No vehicle saved yet — configure below"
+                        android:textColor="?attr/rodvssAccentGold"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </LinearLayout>
 
-            <!-- Custom Vehicle Details -->
+            <!-- Section Label -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="2. Vehicle Label &amp; Ground Clearance"
-                android:textColor="@color/ivory_text"
-                android:textSize="15sp"
+                android:layout_marginBottom="10dp"
+                android:letterSpacing="0.06"
+                android:text="CONFIGURE VEHICLE DIMENSIONS"
+                android:textColor="?attr/rodvssTextSecondary"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="6dp"
-                android:text="Vehicle Name / Category"
-                android:textColor="@color/sand_muted"
-                android:textSize="12sp" />
-
-            <EditText
-                android:id="@+id/etVehicleName"
+            <!-- Main Configuration Card -->
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_input_field"
-                android:hint="e.g., Sedan — Honda Civic"
-                android:inputType="textCapWords"
-                android:paddingHorizontal="14dp"
-                android:textColor="@color/ivory_text"
-                android:textColorHint="@color/sand_muted"
-                android:textSize="14sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:layout_marginBottom="6dp"
-                android:text="Ground Clearance (in cm)"
-                android:textColor="@color/sand_muted"
-                android:textSize="12sp" />
+                android:background="@drawable/bg_card_dark"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:padding="18dp">
 
-            <EditText
-                android:id="@+id/etGroundClearance"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_input_field"
-                android:hint="e.g., 16.0"
-                android:inputType="numberDecimal"
-                android:paddingHorizontal="14dp"
-                android:textColor="@color/ivory_text"
-                android:textColorHint="@color/sand_muted"
-                android:textSize="14sp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1. Quick-Select Vehicle Preset"
+                    android:textColor="?attr/rodvssTextPrimary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="* Used by the AI passability engine with a ±1 cm safety buffer."
-                android:textColor="@color/sand_muted"
-                android:textSize="11sp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="14dp"
+                    android:text="Tap a preset to auto-fill standard ground clearance"
+                    android:textColor="?attr/rodvssTextSecondary"
+                    android:textSize="12sp" />
 
-            <ProgressBar
-                android:id="@+id/progressBar"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="14dp"
-                android:indeterminateTint="@color/gold_primary"
-                android:visibility="gone" />
+                <!-- Preset Row 1 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="horizontal">
 
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnPresetHatchback"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_preset_chip"
+                        android:text="Hatchback (14 cm)"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/rodvssTextPrimary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnPresetSedan"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_preset_chip"
+                        android:text="Sedan (16 cm)"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/rodvssTextPrimary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Preset Row 2 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="18dp"
+                    android:orientation="horizontal">
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnPresetCrossover"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_preset_chip"
+                        android:text="Crossover (18 cm)"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/rodvssTextPrimary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnPresetSuv"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_preset_chip"
+                        android:text="SUV (21 cm)"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/rodvssTextPrimary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="?attr/rodvssBorder" />
+
+                <!-- Custom Vehicle Details -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="2. Vehicle Label &amp; Ground Clearance"
+                    android:textColor="?attr/rodvssTextPrimary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="6dp"
+                    android:text="Vehicle Name / Category"
+                    android:textColor="?attr/rodvssTextSecondary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etVehicleName"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_input_field"
+                    android:hint="e.g., Sedan — Honda Civic"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapWords"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:textColor="?attr/rodvssTextPrimary"
+                    android:textColorHint="?attr/rodvssTextSecondary"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="6dp"
+                    android:text="Ground Clearance (in cm)"
+                    android:textColor="?attr/rodvssTextSecondary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etGroundClearance"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_input_field"
+                    android:hint="e.g., 16.0"
+                    android:importantForAutofill="no"
+                    android:inputType="numberDecimal"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:textColor="?attr/rodvssTextPrimary"
+                    android:textColorHint="?attr/rodvssTextSecondary"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="* Used by the AI passability engine with a ±1.0 cm safety buffer."
+                    android:textColor="?attr/rodvssTextSecondary"
+                    android:textSize="11sp" />
+
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="14dp"
+                    android:indeterminateTint="?attr/rodvssAccentGold"
+                    android:visibility="gone" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnSaveProfile"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="18dp"
+                    android:background="@drawable/bg_pill_gold"
+                    android:text="Save Vehicle Profile"
+                    android:textAllCaps="false"
+                    android:textColor="?attr/rodvssAccentGoldText"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Proceed to Live Telemetry Dashboard -->
             <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnSaveProfile"
+                android:id="@+id/btnProceedDashboard"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="18dp"
-                android:background="@drawable/bg_gold_button"
-                android:text="Save Vehicle Profile"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_pill_outline"
+                android:text="Continue to Live Telemetry →"
                 android:textAllCaps="false"
-                android:textColor="@color/espresso_bg"
-                android:textSize="15sp"
+                android:textColor="?attr/rodvssAccentGold"
+                android:textSize="14sp"
                 android:textStyle="bold" />
+
         </LinearLayout>
+    </ScrollView>
 
-        <!-- Proceed to Telemetry Dashboard -->
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnProceedDashboard"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/bg_input_field"
-            android:text="Continue to Live Telemetry →"
-            android:textAllCaps="false"
-            android:textColor="@color/gold_primary"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-    </LinearLayout>
-</ScrollView>
+</RelativeLayout>
